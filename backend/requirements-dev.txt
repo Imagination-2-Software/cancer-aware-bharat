@@ -2,6 +2,6 @@
 pytest==9.1.1
 # 0.25.0 caps at pytest<9, incompatible with the pytest 9.1.1 bump above --
 # 1.4.0 is the current release and has no such cap.
-pytest-asyncio==1.4.0
+pytest-asyncio==1.5.0
 httpx==0.28.1
 pip-audit==2.10.1
