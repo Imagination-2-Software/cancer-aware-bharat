@@ -21,7 +21,7 @@ python-jose[cryptography]==3.5.0
 # password verify raises ValueError before ever checking the real
 # password. Stays pinned below 5.0 until either passlib gets a real
 # release or this app migrates off it onto bcrypt directly.
-passlib==1.7.4
+passlib==1.9.6
 bcrypt==4.0.1
 # 0.0.20 has 6 known CVEs (several DoS vectors in multipart parsing, which
 # is exactly the code path the report-upload endpoint runs). 0.0.32 is the
