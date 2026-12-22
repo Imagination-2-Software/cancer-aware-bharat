@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Sans+Devanagari:wght@300..900&family=Public+Sans:ital,wght@0,300..900;1,300..900&family=Tiro+Devanagari+Hindi:ital@0;1&family=Outfit:wght@400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@import "tailwindcss";
+
+@theme {
+  /* Typography Families */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif-hindi: "Tiro Devanagari Hindi", serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans-hindi: "Noto Sans Devanagari", sans-serif;
+
+  --font-display-lg: "Fraunces", Georgia, serif;
+  --font-headline-lg: "Fraunces", Georgia, serif;
+  --font-headline-lg-mobile: "Fraunces", Georgia, serif;
+  --font-title-md: "Public Sans", sans-serif;
+  --font-body-lg: "Public Sans", sans-serif;
+  --font-body-md: "Public Sans", sans-serif;
+  --font-label-sm: "Public Sans", sans-serif;
+  --font-caption: "Public Sans", sans-serif;
+  --font-outfit: "Fraunces", Georgia, serif;
+
+  /* Sunrise Arc Palette */
+  --color-ink-teal: #0E3B36;
+  --color-paper: #F3F6F1;
+  --color-paper-light: #FAFCF8;
+  --color-paper-dark: #E6ECE3;
+  --color-marigold: #E8A23A;
+  --color-marigold-hover: #D58F26;
+  --color-marigold-light: #FDF4E5;
+  --color-sindoor: #C8443C;
+  --color-sindoor-light: #FBEAE9;
+  --color-sage: #7C9A82;
+  --color-sage-light: #EEF3EF;
+  --color-sage-dark: #58755E;
+  --color-ink: #1B2620;
+  --color-ink-muted: #4A5E54;
+  --color-ink-subtle: #7A8E83;
+
+  /* Core Semantic Color Mappings */
+  --color-primary: #0E3B36; /* Deep Ink Teal */
+  --color-on-primary: #ffffff;
+  --color-primary-container: #164E48;
+  --color-on-primary-container: #ffffff;
+  --color-primary-fixed: #0E3B36;
+  
+  --color-secondary: #E8A23A; /* Warm Marigold */
+  --color-on-secondary: #1B2620;
+  --color-secondary-container: #FDF4E5;
+  --color-on-secondary-container: #1B2620;
+  
+  --color-background: #F3F6F1; /* Pale Sage Paper Base */
+  --color-on-background: #1B2620; /* Ink */
+  
+  --color-surface: #ffffff;
+  --color-on-surface: #1B2620;
+  --color-surface-variant: #F3F6F1;
+  --color-on-surface-variant: #4A5E54;
+  
+  --color-surface-container: #ffffff; 
+  --color-surface-container-low: #F3F6F1; 
+  --color-surface-container-lowest: #ffffff;
+  
+  --color-outline: #D5DFD7;
+  --color-outline-variant: #C2CEC5;
+  
+  --color-error: #C8443C; /* Sindoor */
+  --color-on-error: #ffffff;
+  --color-error-container: #FBEAE9;
+  --color-on-error-container: #83201A;
+}
+
+/* ========================================
+   BASE STYLES
+   ======================================== */
+
+body {
+  font-family: var(--font-sans), sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hindi typography helpers */
+.font-hindi-display {
+  font-family: "Tiro Devanagari Hindi", serif;
+  line-height: 1.45;
+}
+
+.font-hindi-body {
+  font-family: "Noto Sans Devanagari", sans-serif;
+  line-height: 1.75;
+}
+
+.font-editorial {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* ========================================
+   MATERIAL SYMBOLS
+   ======================================== */
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========================================
+   TYPOGRAPHY SCALE
+   ======================================== */
+
+.font-display-lg {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.font-headline-lg {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.font-headline-lg-mobile {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.font-title-md {
+  font-family: "Public Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.font-body-lg {
+  font-family: "Public Sans", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.font-body-md {
+  font-family: "Public Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.font-label-sm {
+  font-family: "Public Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.font-caption {
+  font-family: "Public Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ========================================
+   KANTHA STITCH CONNECTORS & MOTIFS
+   ======================================== */
+
+.kantha-divider {
+  border-top: 2px dashed #7C9A82;
+  opacity: 0.35;
+}
+
+.kantha-connector-v {
+  border-left: 2px dashed #7C9A82;
+  opacity: 0.4;
+}
+
+.kantha-tag {
+  background-color: #E8A23A;
+  color: #1B2620;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 8px rgba(232, 162, 58, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ========================================
+   SURFACES, GLASS & ELEVATIONS
+   ======================================== */
+
+.glass {
+  background: rgba(243, 246, 241, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(213, 223, 215, 0.6);
+}
+
+.glass-dark {
+  background: rgba(14, 59, 54, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card-morphism {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(213, 223, 215, 0.8);
+  box-shadow: 0 12px 36px -8px rgba(14, 59, 54, 0.08), 0 2px 6px -1px rgba(14, 59, 54, 0.03);
+}
+
+.glass-card-dark {
+  background: rgba(14, 59, 54, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(14, 59, 54, 0.4);
+}
+
+.glow-marigold {
+  box-shadow: 0 0 30px rgba(232, 162, 58, 0.3);
+}
+
+.glow-teal {
+  box-shadow: 0 0 30px rgba(14, 59, 54, 0.25);
+}
+
+.stat-gradient-text {
+  background: linear-gradient(135deg, #0E3B36 0%, #E8A23A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Crisp natural image rendering with smooth zoom */
+.duotone-teal {
+  transition: transform 0.5s ease;
+}
+
+.duotone-teal:hover {
+  /* Keep natural colors without artificial green/sepia tint */
+}
+
+/* ========================================
+   PREMIUM BUTTONS & ACTIONS
+   ======================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--color-ink-teal);
+  color: #ffffff;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(14, 59, 54, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: #164E48;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(14, 59, 54, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(14, 59, 54, 0.2);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--color-ink-teal);
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-ink-teal);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary:hover {
+  background: var(--color-ink-teal);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(14, 59, 54, 0.15);
+}
+
+.btn-marigold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.85rem;
+  background: #E8A23A;
+  color: #1B2620;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(232, 162, 58, 0.32);
+}
+
+.btn-marigold:hover {
+  background: #D58F26;
+  color: #0E3B36;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 162, 58, 0.42);
+}
+
+.btn-marigold:active {
+  transform: translateY(0);
+}
+
+.btn-sindoor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  background: #C8443C;
+  color: #ffffff;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(200, 68, 60, 0.28);
+}
+
+.btn-sindoor:hover {
+  background: #B33730;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(200, 68, 60, 0.38);
+}
+
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--color-marigold);
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(232, 162, 58, 0.25);
+}
+
+.btn-accent:hover {
+  background: var(--color-ink-teal);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(14, 59, 54, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ========================================
+   PREMIUM INPUT STYLES
+   ======================================== */
+
+.input-premium {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: 1px solid var(--color-outline);
+  border-radius: 12px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.875rem;
+  color: var(--color-on-surface);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.input-premium:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 59, 54, 0.12);
+}
+
+.input-premium::placeholder {
+  color: #7A8E83;
+}
+
+/* ========================================
+   SECTION UTILITIES
+   ======================================== */
+
+.section-container {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+.section-header {
+  text-align: left;
+  max-width: 44rem;
+  margin-bottom: 3rem;
+}
+
+.section-header-center {
+  text-align: center;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 3rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.9rem;
+  background: #EEF3EF;
+  color: #0E3B36;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 9999px;
+  border: 1px solid #C2CEC5;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  color: var(--color-ink-teal);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+  line-height: 1.65;
+  max-width: 42rem;
+}
+
+/* ========================================
+   GRADIENTS: SUNRISE ARC
+   ======================================== */
+
+.gradient-dawn-1 {
+  background: linear-gradient(135deg, #0E3B36 0%, #154640 60%, #1E5C54 100%);
+}
+
+.gradient-dawn-2 {
+  background: linear-gradient(135deg, #0A2E2A 0%, #16463F 60%, #2A564E 100%);
+}
+
+.gradient-dawn-3 {
+  background: linear-gradient(135deg, #0E3B36 0%, #1C4D46 65%, #355C54 100%);
+}
+
+.gradient-dawn-4 {
+  background: linear-gradient(135deg, #072320 0%, #113833 60%, #244C44 100%);
+}
+
+.gradient-paper-soft {
+  background: linear-gradient(180deg, #F3F6F1 0%, #FAFCF8 50%, #F3F6F1 100%);
+}
+
+.gradient-dusk {
+  background: linear-gradient(180deg, #0E3B36 0%, #082622 100%);
+}
+
+/* ========================================
+   ANIMATIONS & TRANSITIONS
+   ======================================== */
+
+@keyframes pulseBeacon {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  50% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+.pulse-beacon {
+  position: relative;
+}
+
+.pulse-beacon::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0.4;
+  animation: pulseBeacon 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   ACCESSIBLE FOCUS & SCROLLBAR
+   ======================================== */
+
+:focus-visible {
+  outline: 2px solid var(--color-ink-teal);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F6F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #7C9A82;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0E3B36;
+}
+
+::selection {
+  background: rgba(232, 162, 58, 0.3);
+  color: #0E3B36;
+}
+
+/* ========================================
+   PREFERS REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   CARDS & IMAGES
+   ======================================== */
+
+.card-clinical {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #D5DFD7;
+  box-shadow: 0 4px 20px rgba(14, 59, 54, 0.04);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-clinical:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(14, 59, 54, 0.09);
+  border-color: #7C9A82;
+}
+
+.card-clinical::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0E3B36, #E8A23A);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card-clinical:hover::before {
+  opacity: 1;
+}
+
+.img-premium {
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(14, 59, 54, 0.08);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.img-premium-inner {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-premium:hover .img-premium-inner {
+  transform: scale(1.04);
+}
+
+.cta {
+  display: none !important;
+}

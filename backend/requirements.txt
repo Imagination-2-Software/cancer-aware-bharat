@@ -1,0 +1,41 @@
+# 0.115.6 pinned a starlette with 7 known CVEs (including a Host-header
+# path-injection issue described as able to enable auth bypass, and a
+# quadratic-complexity DoS in FileResponse Range-header parsing -- exactly
+# the code path the authenticated report-download endpoint runs through).
+# 0.141.1 pulls in starlette 1.3.1, the current clean release.
+fastapi==0.141.1
+uvicorn[standard]==0.51.0
+sqlalchemy==2.0.36
+alembic==1.18.5
+psycopg[binary]==3.3.4
+pydantic==2.10.4
+pydantic[email]==2.10.4
+pydantic-settings==2.14.2
+# 3.3.0 has 3 known CVEs (algorithm-confusion attack, JWT-bomp DoS via
+# crafted compressed tokens) -- 3.5.0 is the current clean release.
+python-jose[cryptography]==3.5.0
+# bcrypt 5.0.0 breaks passlib 1.7.4 (effectively unmaintained -- last
+# release years old): passlib's own internal self-test calls
+# bcrypt.hashpw() with a fixed >72-byte test string, which older bcrypt
+# silently truncated and bcrypt 5.x now hard-errors on instead, so every
+# password verify raises ValueError before ever checking the real
+# password. Stays pinned below 5.0 until either passlib gets a real
+# release or this app migrates off it onto bcrypt directly.
+passlib==1.7.4
+bcrypt==4.0.1
+# 0.0.20 has 6 known CVEs (several DoS vectors in multipart parsing, which
+# is exactly the code path the report-upload endpoint runs). 0.0.32 is the
+# current clean release.
+python-multipart==0.0.32
+slowapi==0.1.10
+# Only actually connects when RATE_LIMIT_STORAGE_URI is set to a redis://
+# URL (see app/core/config.py) -- the limits package that slowapi sits on
+# top of lazy-imports this, but it still needs to be installed for that
+# import to succeed once someone does set it.
+redis==8.1.0
+boto3==1.35.90
+razorpay==1.4.2
+# razorpay's SDK still imports the deprecated pkg_resources, which recent
+# setuptools releases (81+) dropped entirely -- pin below that until
+# razorpay's SDK drops the dependency.
+setuptools<81
